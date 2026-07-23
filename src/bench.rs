@@ -277,7 +277,7 @@ impl Results {
     pub fn percentile(&self, mut percentile: usize) -> usize {
         percentile = min(percentile, 100);
 
-        let index = ((self.samples.len() * percentile + 99) / 100).saturating_sub(1);
+        let index = (self.samples.len() * percentile).div_ceil(100).saturating_sub(1);
         self.sorted_samples[index]
     }
 }
