@@ -1,3 +1,6 @@
 #!/bin/sh
 
-printf "\e[?1049h\e[2;$(tput lines)r"
+tty="/dev/$(ps -o tty= -p $$ | tr -d "[:space:]")"
+lines=$(stty size < $tty | cut -d" " -f1)
+
+printf "\e[?1049h\e[2;${lines}r"

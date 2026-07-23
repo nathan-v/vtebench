@@ -1,6 +1,6 @@
 #!/bin/sh
 
-tty="/dev/$(ps -o tty= -p $$)"
-lines=$(tput lines < $tty)
+tty="/dev/$(ps -o tty= -p $$ | tr -d "[:space:]")"
+lines=$(stty size < $tty | cut -d" " -f1)
 
 printf "\e[?1049h\e[1;$((lines / 2))r"
